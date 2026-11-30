@@ -120,6 +120,15 @@
     <figcaption class="caption">Cover from the original book <i>Estimation of Rare Event Probabilities in Complex Aerospace and Other Systems</i> modified with GPT-6.2 Astra.</figcaption>
   </figure>
 
+  <h2 id="appendix">Appendix. Testing a change to ARC’s algorithm</h2>
+
+  <p>In this additional experiment, I tried to predict the average output of each neuron as the input varies. I combined samples with a calculation from the Alignment Research Center (ARC) that uses the network’s weights. Then I changed how that calculation estimates an average in the ninth layer of the network. Both versions used the same 45,460 inputs.</p>
+
+  <figure class="figure">
+    <a href="images/how-would-you-certify-a-giant-bird/modified-arc-hybrid-shared-inputs-scienceplots.pdf"><img src="images/how-would-you-certify-a-giant-bird/modified-arc-hybrid-shared-inputs-scienceplots.png" alt="Prediction error at each network layer. The solid blue line shows the modified method and the dashed green line shows the original ARC calculation combined with sampling."></a>
+    <figcaption class="caption">Across 380 random networks, the modified version (blue) had 12.9% lower mean squared error at the final layer than the version using ARC’s original calculation (green). <a href="images/how-would-you-certify-a-giant-bird/modified-arc-hybrid-shared-inputs-scienceplots.pdf">View the full-size figure (PDF)</a>.</figcaption>
+  </figure>
+
 </article>
 </body>
 </html>
