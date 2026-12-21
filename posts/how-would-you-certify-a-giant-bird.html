@@ -17,7 +17,7 @@
 
 <article style="overflow-wrap: anywhere">
   <h1>How would you certify a giant bird?</h1>
-  <p class="post-meta"><time datetime="2026-11-29">November 2026</time> · Last edited <time datetime="2026-12-18">December 18, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-11-29">November 2026</time> · Last edited <time datetime="2026-12-21">December 21, 2026</time></p>
 
   <p><em>This is an introductory post about enabling evaluators to do their jobs better. The goal is to develop protocols that allow evaluators to allocate compute better to test models better than naive sampling. I think this kind of work will be very useful to ensure at least a reasonable safety standard for deployed models by giving evaluators new tools to work with.</em></p>
 
@@ -45,7 +45,7 @@
 
   <p>We would fly these birds thousands of times, with lots of accidents (and limited harm), and hope they learn the best behaviors. We may still assign a human supervisor on top of each bird to make sure travel is smoother.<a class="ref" id="ref-2" href="#note-2" aria-label="Sidenote 2">2</a>
     <span class="sidenote" id="note-2" role="note"><a class="ref" href="#ref-2" aria-label="Back to reference 2">2</a> Indeed, at least to my knowledge, we do not let horses move people without supervision, even after centuries of breeding.</span> Perhaps the human supervisor has access to an electrocardiograph to predict with good confidence if something is off. But it is not obvious that we would guarantee with certainty an FAA approval and it is not clear that we would succeed in this.<a class="ref" id="ref-3" href="#note-3" aria-label="Sidenote 3">3</a>
-    <span class="sidenote" id="note-3" role="note"><a class="ref" href="#ref-3" aria-label="Back to reference 3">3</a> After all, imagine you wanted to create a bus by putting people on top of a T-Rex. Do you think you would succeed with a high chance in breeding it by not to eat humans?</span></p>
+    <span class="sidenote" id="note-3" role="note"><a class="ref" href="#ref-3" aria-label="Back to reference 3">3</a> After all, imagine you wanted to create a bus by putting people on top of a T-Rex. Do you think you’d have a good chance of breeding one that wouldn’t eat humans?</span></p>
 
   <p>If you instead build mechanical airplanes, you may reach a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> catastrophic failure rate without the need to fly a new jet for a billion hours.<a class="ref" id="ref-4" href="#note-4" aria-label="Sidenote 4">4</a>
     <span class="sidenote" id="note-4" role="note"><a class="ref" href="#ref-4" aria-label="Back to reference 4">4</a> Assuming the system is not aware of your testing.</span> While the early aviation industry had some failures and accidents, today flying is considered one of the safest ways to travel from one place to another.</p>
@@ -80,9 +80,9 @@
 
   <p>Purely analytical methods still struggle as networks get deeper or trained. But we don&#x27;t need to choose between pure black-box sampling and pure white-box theory. My broader point is that there is a large, still underexplored space of hybrid evaluation methods that use theory to make sampling more compute-efficient.</p>
 
-  <p>As a concrete first example, let&#x27;s look at one of the simplest ways to combine ARC&#x27;s weight-based estimates with sampling.</p>
+  <h2 id="Estimating_rare_events__Part_1"><i>A toy example with a random neural network</i></h2>
 
-  <h2 id="Estimating_rare_events__Part_1"><i>Estimating rare events, Part 1</i></h2>
+  <p>Here I’ll use ARC’s method to illustrate how we can combine theory and sampling to estimate a network’s average output. Whether this particular approach helps us estimate rare failures in large language models is a separate question.</p>
 
   <p>Going back to the email assistant case, imagine writing down a 1 for each request if confidential information goes to an unauthorized address and a 0 otherwise. In this case, the probability of failure can be estimated with random sampling via</p>
 
